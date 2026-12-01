@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#4a2c7a">
+  <title>Авторский курс Андрея Александровича Коновалова — рейтинг учеников</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rating.css">
+  <script>
+    (function(){try{
+      const c=localStorage.getItem('themeColor')||'purple';
+      const m=localStorage.getItem('themeMode')||'light';
+      document.documentElement.classList.add('color-'+c);
+      if(m==='dark')document.documentElement.classList.add('dark-theme');
+    }catch(e){}})();
+  </script>
+</head>
+<body>
+<div id="page" class="rating-page">
+  <header class="rating-header">
+    <div class="rating-brand">
+      <div class="rating-mark">К</div>
+      <div><div class="rating-brand-title">Авторский курс Андрея Александровича Коновалова</div><div class="rating-brand-subtitle">МАТЕМАТИКА · РЕЙТИНГ УЧЕНИКОВ</div></div>
+    </div>
+    <div class="rating-header-actions">
+      <span class="local-save-indicator"><i></i> Локальное сохранение</span>
+      <button class="rating-icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">◐</button>
+    </div>
+  </header>
+  <main id="content" class="rating-app">
+    <section class="rating-workspace">
+      <div class="rating-sidebar">
+        <div class="workspace-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+        <nav class="workspace-nav" aria-label="Рабочее пространство">
+          <button class="nav-item active" data-page="ratings"><span>♛</span> Рейтинг</button>
+          <button class="nav-item" data-page="import"><span>⇧</span> Внести результаты</button>
+          <button class="nav-item" data-page="sessions"><span>▤</span> Занятия и история</button>
+          <button class="nav-item" data-page="students"><span>♙</span> Ученики</button>
+          <button class="nav-item" data-page="settings"><span>⚙</span> Настройки</button>
+        </nav>
+      </div>
+      <section class="rating-main">
+      <div id="view"></div>
+      </section>
+    </section>
+  </main>
+  <footer class="rating-footer">Авторский курс Андрея Александровича Коновалова · Математика · Рейтинг учеников</footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>window.RATING_INITIAL_STUDENTS = ["Авдонин Иван", "Анфёрова Анастасия", "Артёмов Тимофей", "Асманкин Арсений", "Босенко Георгий", "Веденеева Дарья", "Витман Злата", "Возжаева Софья", "Горбунова Алена", "Диколенко Ульяна", "Димитров Константин", "Думан Наум", "Ермакова Арина", "Есин Артём", "Ильичев Алексей", "Казанович Павел", "Кириян Лев", "Киселев Денис", "Ключагин Даниил", "Колбин Всеволод", "Коновалов Владимир", "Копытов Никита", "Кротинова Екатерина", "Лукьянов Андрей", "Мичкова Дарья", "Мурашко Иван", "Ненашев Александр", "Николаева Мария", "Панов Кирилл", "Пешков Алексей", "Подкин Артём", "Половинчик Никита", "Посохина Алиса", "Радионова Катя", "Савин Леонид", "Ставицкая Алиса", "Суханова Татьяна", "Табалаев Лев", "Тыщенко Александр", "Фимушкин Матвей", "Фоменков Юрий", "Часыгов Сулейман", "Червяков Лев", "Шторк Даниил", "Шторк Матвей"];</script>
+<script src="rating.js"></script>
+</body>
+</html>
