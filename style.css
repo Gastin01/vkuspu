@@ -3439,6 +3439,71 @@ html.dark-theme nav li:not(.active) a.nav-new::after {
 }
 
 
+nav li a.nav-sec {
+    position: relative;
+}
+
+/* ----- Общие свойства значка ----- */
+nav li a.nav-sec::after {
+    content: "СКРЫТАЯ";
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    font-size: 0.5rem;
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 4px;
+    line-height: 1.6;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    box-shadow: none;
+    pointer-events: none;
+    white-space: nowrap;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ----- Активный пункт (как было) ----- */
+nav li.active a.nav-sec::after {
+    background: var(--brand-light);
+    color: var(--brand-color);
+    border: 1px solid var(--brand-border);
+}
+
+/* В тёмной теме для активного — чуть плотнее, как просили */
+html.dark-theme nav li.active a.nav-sec::after {
+    background: rgba(var(--brand-color-rgb), 0.3);
+    border-color: rgba(var(--brand-color-rgb), 0.6);
+    color: var(--brand-color);
+}
+
+/* ----- Неактивный пункт — приглушённый, почти незаметный ----- */
+nav li:not(.active) a.nav-sec::after {
+    background: rgba(128, 128, 128, 0.08);   /* очень лёгкий серый фон */
+    color: var(--text-muted);                 /* цвет текста ссылки, не акцентный */
+    border: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+/* В тёмной теме для неактивного — чуть светлее фон */
+html.dark-theme nav li:not(.active) a.nav-sec::after {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+}
+
+/* ----- Адаптация для мобильных ----- */
+@media (max-width: 768px) {
+    nav li a.nav-sec::after {
+        font-size: 0.4rem;
+        top: -4px;
+        right: -4px;
+        padding: 0 4px;
+        border-radius: 3px;
+        line-height: 1.4;
+    }
+}
+
+
+
 /* Две колонки для полей широты/долготы в новом калькуляторе */
 .lwm-fields-two {
     grid-template-columns: repeat(2, 1fr);
@@ -7033,7 +7098,23 @@ html.dark-theme .lg-select-menu {
     min-width: 0;
     padding: 12px 14px;
 }
-.science-media-mentions .media-mention-date { margin-bottom: 5px; }
+.science-media-mentions .media-mention-meta {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+.science-media-mentions .media-mention-date {
+    display: block;
+    margin: 0;
+    min-width: 0;
+    color: var(--text-muted);
+    font-size: .72rem;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    opacity: .82;
+}
 .science-media-mentions .media-mention-body h3 {
     margin-bottom: 0;
     font-size: .91rem;
@@ -7076,7 +7157,7 @@ html.dark-theme .lg-select-menu {
     z-index: 3;
     margin-top: 10px;
 }
-.science-media-mentions .media-mentions-more { border-radius: 12px; }
+.science-media-mentions .media-mentions-more { border-radius: 999px; }
 .science-media-mentions .media-mention-card[hidden] { display: none !important; }
 @media (max-width: 760px) {
     .science-media-mentions .media-mentions-grid { grid-template-columns: 1fr; }
@@ -7190,32 +7271,1099 @@ html.dark-theme .science-media-mentions .media-mention-card:nth-child(n+3):not([
     justify-content: center;
     margin-top: 18px;
 }
-/* Glass veil starts 15% into the second row, and stays clipped to each tile. */
+/* Второй ряд — закрытый preview в стиле Liquid Glass.
+   Размытие полностью покрывает карточку, но остаётся клипнутым
+   по её скруглённой форме. После раскрытия стеклянный слой исчезает. */
 .science-media-mentions .media-mention-card:nth-child(n+3):not([hidden])::after {
-    inset-inline: 0;
-    bottom: 0;
-    height: 85%;
+    content: "";
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    width: auto;
+    height: auto;
     border-radius: inherit;
-    background: linear-gradient(to bottom,
-        rgba(255,255,255,0) 0%,
-        rgba(255,255,255,.10) 32%,
-        rgba(255,255,255,.48) 100%);
-    -webkit-backdrop-filter: blur(7px);
-    backdrop-filter: blur(7px);
-    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.12) 18%, rgba(0,0,0,.72) 72%, #000 100%);
-    mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.12) 18%, rgba(0,0,0,.72) 72%, #000 100%);
+    pointer-events: none;
+    opacity: 1;
+    background:
+        linear-gradient(135deg,
+            rgba(255,255,255,.16),
+            rgba(255,255,255,.07) 48%,
+            rgba(255,255,255,.13));
+    -webkit-backdrop-filter: blur(10px) saturate(1.14);
+    backdrop-filter: blur(10px) saturate(1.14);
+    -webkit-mask-image: none;
+    mask-image: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.18),
+        inset 0 0 0 1px rgba(255,255,255,.06);
+    transition: opacity .55s cubic-bezier(.22,.61,.36,1);
 }
 html.dark-theme .science-media-mentions .media-mention-card:nth-child(n+3):not([hidden])::after {
-    background: linear-gradient(to bottom,
-        rgba(17,24,39,0) 0%,
-        rgba(17,24,39,.30) 38%,
-        rgba(17,24,39,.82) 100%);
+    background:
+        linear-gradient(135deg,
+            rgba(255,255,255,.10),
+            rgba(17,24,39,.22) 48%,
+            rgba(255,255,255,.07));
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.10),
+        inset 0 0 0 1px rgba(255,255,255,.035);
 }
 .science-media-mentions.is-expanded .media-mention-card:nth-child(n+3):not([hidden])::after {
     opacity: 0;
 }
+@media (prefers-reduced-motion: reduce) {
+    .science-media-mentions .media-mention-card:nth-child(n+3)::after { transition: none; }
+}
+
 @media (max-width: 680px) {
     .science-media-mentions .science-media-mentions-header { align-items: flex-start; }
     .science-media-mentions .science-media-mentions-header h2 { font-size: 1.5rem; }
     .science-media-mentions .science-media-mentions-count { font-size: .82rem; padding-inline: 10px; }
+}
+
+
+/* ============================================================
+   SCIENCE / СМИ — ФИНАЛЬНОЕ LIQUID GLASS-РАЗМЫТИЕ
+   Второй ряд на десктопе и вторая карточка на мобильных
+   остаются видимыми как стеклянный preview.
+   ============================================================ */
+.science-media-mentions .media-mention-card {
+    overflow: hidden;
+}
+
+/* Не блюрим саму рамку карточки: размывается содержимое под стеклом. */
+.science-media-mentions .media-mention-card:nth-child(n+3):not([hidden]) > .media-mention-photo,
+.science-media-mentions .media-mention-card:nth-child(n+3):not([hidden]) > .media-mention-body {
+    filter: blur(6px) saturate(.88);
+    transform: scale(1.025);
+    transform-origin: center;
+}
+
+.science-media-mentions .media-mention-card:nth-child(n+3):not([hidden])::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        linear-gradient(135deg,
+            rgba(255,255,255,.14) 0%,
+            rgba(255,255,255,.055) 32%,
+            rgba(255,255,255,.025) 58%,
+            rgba(255,255,255,.10) 100%);
+    border: 1px solid rgba(255,255,255,.13);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.20),
+        inset 0 0 28px rgba(255,255,255,.045),
+        0 8px 26px rgba(0,0,0,.10);
+    -webkit-backdrop-filter: blur(13px) saturate(1.32) contrast(1.03);
+    backdrop-filter: blur(13px) saturate(1.32) contrast(1.03);
+    opacity: 1;
+    transition: opacity .45s cubic-bezier(.22,.61,.36,1);
+}
+
+html.dark-theme .science-media-mentions .media-mention-card:nth-child(n+3):not([hidden])::after {
+    background:
+        linear-gradient(135deg,
+            rgba(255,255,255,.12) 0%,
+            rgba(255,255,255,.035) 34%,
+            rgba(255,255,255,.018) 58%,
+            rgba(255,255,255,.085) 100%),
+        linear-gradient(180deg, rgba(19,24,39,.08), rgba(9,12,22,.16));
+    border-color: rgba(255,255,255,.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.16),
+        inset 0 0 30px rgba(255,255,255,.035),
+        0 10px 30px rgba(0,0,0,.22);
+}
+
+.science-media-mentions.is-expanded .media-mention-card:nth-child(n+3):not([hidden]) > .media-mention-photo,
+.science-media-mentions.is-expanded .media-mention-card:nth-child(n+3):not([hidden]) > .media-mention-body {
+    filter: none;
+    transform: none;
+}
+
+.science-media-mentions.is-expanded .media-mention-card:nth-child(n+3):not([hidden])::after {
+    opacity: 0;
+}
+
+/* На мобильном показываем только две самые свежие публикации:
+   первая полностью открыта, вторая — стеклянный preview. */
+@media (max-width: 680px) {
+    .science-media-mentions .media-mention-card:nth-child(n+3) {
+        display: none !important;
+    }
+
+    .science-media-mentions .media-mention-card:nth-child(2) > .media-mention-photo,
+    .science-media-mentions .media-mention-card:nth-child(2) > .media-mention-body {
+        filter: blur(6px) saturate(.88);
+        transform: scale(1.025);
+        transform-origin: center;
+    }
+
+    .science-media-mentions .media-mention-card:nth-child(2)::after {
+        content: "";
+        position: absolute;
+        z-index: 5;
+        inset: 0;
+        border-radius: inherit;
+        pointer-events: none;
+        background:
+            linear-gradient(135deg,
+                rgba(255,255,255,.14),
+                rgba(255,255,255,.045) 42%,
+                rgba(255,255,255,.10));
+        border: 1px solid rgba(255,255,255,.13);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.20),
+            inset 0 0 24px rgba(255,255,255,.04);
+        -webkit-backdrop-filter: blur(13px) saturate(1.32) contrast(1.03);
+        backdrop-filter: blur(13px) saturate(1.32) contrast(1.03);
+    }
+
+    html.dark-theme .science-media-mentions .media-mention-card:nth-child(2)::after {
+        background:
+            linear-gradient(135deg,
+                rgba(255,255,255,.12),
+                rgba(255,255,255,.03) 42%,
+                rgba(255,255,255,.085)),
+            linear-gradient(180deg, rgba(19,24,39,.08), rgba(9,12,22,.16));
+        border-color: rgba(255,255,255,.14);
+        box-shadow:
+            inset 0 1px 0 rgba(255,255,255,.16),
+            inset 0 0 26px rgba(255,255,255,.035);
+    }
+
+    /* На мобильном кнопка раскрытия не нужна: остаются ровно две новости. */
+    .science-media-mentions .media-mentions-more-wrap {
+        display: none;
+    }
+
+    .science-media-mentions .science-media-mentions-count::after {
+        content: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .science-media-mentions .media-mention-card::after {
+        transition: none;
+    }
+}
+
+/* ============================================================
+   SCIENCE / СМИ — БЕСКОНЕЧНАЯ КАРУСЕЛЬ
+   2 карточки полностью + половина следующей.
+   Правая часть следующей карточки уходит под стеклянную вуаль.
+   ============================================================ */
+.science-media-mentions .media-mentions-carousel-viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 22px;
+    isolation: isolate;
+}
+
+.science-media-mentions .media-mentions-carousel-track {
+    display: flex !important;
+    flex-wrap: nowrap;
+    grid-template-columns: none !important;
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    transform: translate3d(0, 0, 0);
+    transition: transform .72s cubic-bezier(.22,.61,.36,1);
+    will-change: transform;
+}
+
+.science-media-mentions .media-mentions-carousel-track .media-mention-card {
+    flex: 0 0 calc((100% - 28px) / 2.5);
+    width: calc((100% - 28px) / 2.5);
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+/* Старые правила preview больше не применяются: теперь блюр относится
+   только к выступающей части следующей карточки. */
+.science-media-mentions .media-mentions-carousel-track .media-mention-card::after,
+.science-media-mentions .media-mentions-carousel-track .media-mention-card > .media-mention-photo,
+.science-media-mentions .media-mentions-carousel-track .media-mention-card > .media-mention-body {
+    filter: none !important;
+    transform: none !important;
+}
+
+.science-media-mentions .media-mentions-carousel-track .media-mention-card::after {
+    content: none !important;
+}
+
+/* Стеклянная маска находится на правом краю окна и поэтому всегда
+   закрывает именно ту часть третьей карточки, которая сейчас видна. */
+.science-media-mentions .media-mentions-carousel-viewport::after {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 19%;
+    pointer-events: none;
+    border-radius: 0 22px 22px 0;
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255,255,255,.10) 28%,
+        rgba(255,255,255,.28) 100%);
+    -webkit-backdrop-filter: blur(10px) saturate(1.18);
+    backdrop-filter: blur(10px) saturate(1.18);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 20%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.25) 20%, #000 100%);
+}
+
+html.dark-theme .science-media-mentions .media-mentions-carousel-viewport::after {
+    background: linear-gradient(90deg,
+        rgba(8,12,22,0) 0%,
+        rgba(8,12,22,.16) 28%,
+        rgba(8,12,22,.48) 100%);
+    -webkit-backdrop-filter: blur(11px) saturate(1.08);
+    backdrop-filter: blur(11px) saturate(1.08);
+}
+
+.science-media-mentions .media-mention-card--clone {
+    pointer-events: none;
+}
+
+.science-media-mentions .media-mentions-more-wrap {
+    display: none !important;
+}
+
+.science-media-mentions .science-media-mentions-count {
+    min-width: 132px;
+    justify-content: center;
+}
+
+@media (max-width: 680px) {
+    .science-media-mentions .media-mentions-carousel-track {
+        gap: 12px;
+    }
+
+    .science-media-mentions .media-mentions-carousel-track .media-mention-card {
+        flex-basis: calc((100% - 12px) / 1.5);
+        width: calc((100% - 12px) / 1.5);
+        min-height: 142px;
+    }
+
+    .science-media-mentions .media-mentions-carousel-viewport::after {
+        width: 32%;
+        border-radius: 0 18px 18px 0;
+    }
+
+    .science-media-mentions .science-media-mentions-count {
+        min-width: 0;
+        font-size: .82rem;
+        padding-inline: 10px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .science-media-mentions .media-mentions-carousel-track {
+        transition: none !important;
+    }
+}
+
+/* Карусель должна сохранять все карточки видимыми и на мобильных: старые
+   правила раскрытия/скрытия второго ряда больше не участвуют. */
+.science-media-mentions .media-mentions-carousel-track .media-mention-card {
+    display: grid !important;
+}
+
+/* ============================================================
+   СМИ / КАРУСЕЛЬ — компактный исходный формат карточек
+   Две карточки + часть третьей. Фото увеличено без изменения
+   компактной высоты карточки.
+   ============================================================ */
+.science-media-mentions .media-mentions-carousel-track .media-mention-card {
+    display: grid !important;
+    grid-template-columns: minmax(0, 41%) minmax(0, 59%) !important;
+    min-height: 154px !important;
+    height: 154px !important;
+    border-radius: 20px;
+}
+
+.science-media-mentions .media-mentions-carousel-track .media-mention-photo {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    padding: 0 !important;
+    background-size: cover !important;
+    background-position: center center !important;
+}
+
+.science-media-mentions .media-mentions-carousel-track .media-mention-body {
+    min-width: 0 !important;
+    padding: 12px 14px !important;
+}
+
+.science-media-mentions .media-mentions-carousel-track .media-mention-body h3 {
+    font-size: .91rem !important;
+    line-height: 1.32 !important;
+    margin: 0 !important;
+}
+
+.science-media-mentions .media-mentions-carousel-track .media-mention-meta {
+    margin-bottom: 8px !important;
+}
+
+/* Оставляем ровно 2 + кусочек третьей карточки. */
+.science-media-mentions .media-mentions-carousel-track .media-mention-card {
+    flex: 0 0 calc((100% - 28px) / 2.5) !important;
+    width: calc((100% - 28px) / 2.5) !important;
+}
+
+/* Боковая стеклянная зона компактная и симметричная. */
+.science-media-mentions .media-mentions-carousel-viewport::before,
+.science-media-mentions .media-mentions-carousel-viewport::after {
+    pointer-events: none;
+}
+
+.science-media-mentions .media-mentions-carousel-viewport::before {
+    content: "";
+    position: absolute;
+    z-index: 20;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 7%;
+    border-radius: 20px 0 0 20px;
+    background: linear-gradient(90deg,
+        rgba(255,255,255,.22),
+        rgba(255,255,255,0));
+    -webkit-backdrop-filter: blur(5px) saturate(1.08);
+    backdrop-filter: blur(5px) saturate(1.08);
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+}
+
+.science-media-mentions .media-mentions-carousel-viewport::after {
+    width: 7% !important;
+    border-radius: 0 20px 20px 0 !important;
+    background: linear-gradient(90deg,
+        rgba(255,255,255,0),
+        rgba(255,255,255,.22));
+    -webkit-backdrop-filter: blur(5px) saturate(1.08);
+    backdrop-filter: blur(5px) saturate(1.08);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 45%, #000 100%);
+    mask-image: linear-gradient(90deg, transparent 0%, rgba(0,0,0,.35) 45%, #000 100%);
+}
+
+html.dark-theme .science-media-mentions .media-mentions-carousel-viewport::before {
+    background: linear-gradient(90deg,
+        rgba(9,12,22,.30),
+        rgba(9,12,22,0));
+}
+
+html.dark-theme .science-media-mentions .media-mentions-carousel-viewport::after {
+    background: linear-gradient(90deg,
+        rgba(9,12,22,0),
+        rgba(9,12,22,.30));
+    -webkit-backdrop-filter: blur(5px) saturate(1.05);
+    backdrop-filter: blur(5px) saturate(1.05);
+}
+
+@media (max-width: 680px) {
+    .science-media-mentions .media-mentions-carousel-track .media-mention-card {
+        flex: 0 0 calc((100% - 12px) / 1.5) !important;
+        width: calc((100% - 12px) / 1.5) !important;
+        height: 142px !important;
+        min-height: 142px !important;
+        grid-template-columns: minmax(0, 41%) minmax(0, 59%) !important;
+        border-radius: 18px;
+    }
+
+    .science-media-mentions .media-mentions-carousel-viewport::before,
+    .science-media-mentions .media-mentions-carousel-viewport::after {
+        width: 10% !important;
+        border-radius: 18px 0 0 18px;
+    }
+
+    .science-media-mentions .media-mentions-carousel-viewport::after {
+        border-radius: 0 18px 18px 0 !important;
+    }
+}
+
+/* ============================================================
+   FIX — SCIENCE MEDIA CAROUSEL
+   The HTML uses .science-media-carousel__* classes.  This block
+   is intentionally the final override so older media-grid rules
+   cannot break the carousel.
+   ============================================================ */
+.science-media-mentions .science-media-carousel {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+}
+
+.science-media-mentions .science-media-carousel__viewport {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 20px;
+    isolation: isolate;
+    touch-action: pan-y;
+}
+
+.science-media-mentions .science-media-carousel__track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: stretch;
+    gap: 14px;
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    transform: translate3d(0, 0, 0);
+    transition: transform .56s cubic-bezier(.22, .61, .36, 1);
+    will-change: transform;
+}
+
+.science-media-mentions .science-media-carousel__track > .media-mention-card {
+    display: grid !important;
+    flex: 0 0 var(--science-media-card-width, 0px) !important;
+    width: var(--science-media-card-width, 0px) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: 154px !important;
+    min-height: 154px !important;
+    grid-template-columns: minmax(0, 41%) minmax(0, 59%) !important;
+    overflow: hidden;
+    border-radius: 20px;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+}
+
+.science-media-mentions .science-media-carousel__track .media-mention-photo {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    aspect-ratio: auto !important;
+    background-size: cover !important;
+    background-position: center !important;
+}
+
+.science-media-mentions .science-media-carousel__track .media-mention-body {
+    min-width: 0 !important;
+    padding: 12px 14px !important;
+    overflow: hidden;
+}
+
+.science-media-mentions .science-media-carousel__track .media-mention-meta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px !important;
+}
+
+.science-media-mentions .science-media-carousel__track .media-mention-date,
+.science-media-mentions .science-media-carousel__track .media-mention-views {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.science-media-mentions .science-media-carousel__track .media-mention-body h3 {
+    margin: 0 !important;
+    font-size: .91rem !important;
+    line-height: 1.32 !important;
+}
+
+/* Left/right glass edges. They only soften the exposed edge of the
+   carousel; the two main cards remain completely clear. */
+.science-media-mentions .science-media-carousel__viewport::before,
+.science-media-mentions .science-media-carousel__viewport::after {
+    content: "";
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    bottom: 0;
+    width: 6%;
+    pointer-events: none;
+    -webkit-backdrop-filter: blur(5px) saturate(1.05);
+    backdrop-filter: blur(5px) saturate(1.05);
+}
+
+.science-media-mentions .science-media-carousel__viewport::before {
+    left: 0;
+    border-radius: 20px 0 0 20px;
+    background: linear-gradient(90deg, rgba(255,255,255,.18), rgba(255,255,255,0));
+    -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+    mask-image: linear-gradient(90deg, #000, transparent);
+}
+
+.science-media-mentions .science-media-carousel__viewport::after {
+    right: 0;
+    border-radius: 0 20px 20px 0;
+    background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.18));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000);
+    mask-image: linear-gradient(90deg, transparent, #000);
+}
+
+html.dark-theme .science-media-mentions .science-media-carousel__viewport::before {
+    background: linear-gradient(90deg, rgba(7,12,22,.28), rgba(7,12,22,0));
+}
+
+html.dark-theme .science-media-mentions .science-media-carousel__viewport::after {
+    background: linear-gradient(90deg, rgba(7,12,22,0), rgba(7,12,22,.28));
+}
+
+/* Navigation buttons */
+.science-media-mentions .science-media-carousel__nav {
+    position: absolute;
+    z-index: 10;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--border-color, rgba(255,255,255,.16));
+    border-radius: 50%;
+    background: var(--glass-bg, rgba(255,255,255,.10));
+    color: var(--text-primary, currentColor);
+    -webkit-backdrop-filter: blur(14px) saturate(1.15);
+    backdrop-filter: blur(14px) saturate(1.15);
+    box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    cursor: pointer;
+    transition: transform .18s ease, background .18s ease, opacity .18s ease;
+}
+
+.science-media-mentions .science-media-carousel__nav span {
+    font-size: 1.45rem;
+    line-height: 1;
+}
+
+.science-media-mentions .science-media-carousel__nav--prev { left: 8px; }
+.science-media-mentions .science-media-carousel__nav--next { right: 8px; }
+
+.science-media-mentions .science-media-carousel__nav:hover {
+    transform: translateY(-50%) scale(1.04);
+}
+
+.science-media-mentions .science-media-carousel__nav:active {
+    transform: translateY(-50%) scale(.96);
+}
+
+/* Keep the reveal button available. */
+.science-media-mentions .science-media-carousel__more-wrap {
+    display: flex !important;
+    justify-content: center;
+    margin-top: 18px;
+}
+
+/* Expanded state: return to the familiar compact 2-column cards. */
+.science-media-mentions.is-expanded .science-media-carousel__viewport {
+    overflow: visible;
+}
+
+.science-media-mentions.is-expanded .science-media-carousel__track {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    gap: 14px;
+    transform: none !important;
+}
+
+.science-media-mentions.is-expanded .science-media-carousel__track > .media-mention-card {
+    width: 100% !important;
+    flex: none !important;
+}
+
+.science-media-mentions.is-expanded .science-media-carousel__nav,
+.science-media-mentions.is-expanded .science-media-carousel__viewport::before,
+.science-media-mentions.is-expanded .science-media-carousel__viewport::after {
+    display: none;
+}
+
+@media (max-width: 680px) {
+    .science-media-mentions .science-media-carousel__track {
+        gap: 12px;
+    }
+
+    .science-media-mentions .science-media-carousel__track > .media-mention-card {
+        flex-basis: var(--science-media-card-width, 76vw) !important;
+        width: var(--science-media-card-width, 76vw) !important;
+        height: 142px !important;
+        min-height: 142px !important;
+        grid-template-columns: minmax(0, 41%) minmax(0, 59%) !important;
+        border-radius: 18px;
+    }
+
+    .science-media-mentions .science-media-carousel__viewport::before,
+    .science-media-mentions .science-media-carousel__viewport::after {
+        width: 9%;
+    }
+
+    .science-media-mentions .science-media-carousel__nav {
+        width: 34px;
+        height: 34px;
+    }
+
+    .science-media-mentions .science-media-carousel__nav--prev { left: 5px; }
+    .science-media-mentions .science-media-carousel__nav--next { right: 5px; }
+
+    .science-media-mentions.is-expanded .science-media-carousel__track {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .science-media-mentions .science-media-carousel__track,
+    .science-media-mentions .science-media-carousel__nav {
+        transition: none !important;
+    }
+}
+
+/* ============================================================
+   FIX — CAROUSEL CARDS MUST REMAIN CLEAR
+   Legacy "second row" glass rules target :nth-child(n+3). In the
+   infinite carousel the first two real cards are no longer DOM
+   children #1/#2 because two clones are prepended, so those old
+   rules accidentally blurred the visible cards. Disable them for
+   the carousel and keep only the subtle viewport edge glass.
+   ============================================================ */
+.science-media-mentions .science-media-carousel__track > .media-mention-card,
+.science-media-mentions .science-media-carousel__track > .media-mention-card:nth-child(n+3) {
+    filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.science-media-mentions .science-media-carousel__track > .media-mention-card > .media-mention-photo,
+.science-media-mentions .science-media-carousel__track > .media-mention-card > .media-mention-body {
+    filter: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+.science-media-mentions .science-media-carousel__track > .media-mention-card::after,
+.science-media-mentions .science-media-carousel__track > .media-mention-card:nth-child(n+3)::after {
+    content: none !important;
+    display: none !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Keep the side glass restrained: the two main cards stay readable. */
+.science-media-mentions .science-media-carousel__viewport::before,
+.science-media-mentions .science-media-carousel__viewport::after {
+    width: 3.5% !important;
+    -webkit-backdrop-filter: blur(3px) saturate(1.03) !important;
+    backdrop-filter: blur(3px) saturate(1.03) !important;
+}
+
+/* ============================================================
+   FINAL TUNING — СМИ CAROUSEL
+   - округляем правый край viewport, чтобы выступающая карточка
+     не обрывалась прямым вертикальным срезом;
+   - убираем нижнюю линию/рамку у карточек карусели.
+   ============================================================ */
+.science-media-mentions .science-media-carousel__viewport {
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    clip-path: inset(0 round 20px) !important;
+}
+
+.science-media-mentions .science-media-carousel__track > .media-mention-card {
+    border-bottom: none !important;
+}
+
+@media (max-width: 680px) {
+    .science-media-mentions .science-media-carousel__viewport {
+        border-radius: 18px !important;
+        clip-path: inset(0 round 18px) !important;
+    }
+}
+
+
+
+
+
+
+/* ============================================================
+   СТРАНИЦА-ШЛЮЗ (gate.html) — упрощённая
+   Ничего лишнего: фон body + по центру карточка с PIN.
+   ============================================================ */
+
+.gate-wrap {
+    width: 100%;
+    min-height: calc(100vh - 60px);   /* 60px — суммарные padding body */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.gate-card {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.gate-icon {
+    width: 62px;
+    height: 62px;
+    margin: 0 auto 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: var(--brand-light);
+    border: 1px solid var(--brand-border);
+    color: var(--brand-color);
+}
+.gate-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.gate-card h1 {
+    margin: 0 0 8px !important;
+    font-size: 1.5rem !important;
+    text-align: center !important;
+}
+.gate-card p {
+    margin: 0 0 22px !important;
+    font-size: .92rem !important;
+    text-align: center !important;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+/* ============================================================
+   PIN-КЛЕТКИ
+   ============================================================ */
+
+.gate-pin-wrap {
+    position: relative;
+    margin: 24px 0 18px;
+}
+
+.gate-pin {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.gate-pin-cell {
+    width: 46px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--glass-border);
+    border-radius: 12px;
+    background: var(--btn-bg);
+    box-shadow: var(--shadow-sm);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+    user-select: none;
+    transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.gate-pin-cell.is-active {
+    border-color: var(--brand-color);
+    box-shadow:
+        0 0 0 3px rgba(var(--brand-color-rgb), .18),
+        var(--shadow-sm);
+}
+
+.gate-pin-cell.is-error {
+    border-color: #b43c3c;
+    background: rgba(180, 60, 60, .08);
+    animation: gateShake .4s ease;
+}
+
+@keyframes gateShake {
+    0%, 100% { transform: translateX(0); }
+    20%      { transform: translateX(-5px); }
+    40%      { transform: translateX(5px); }
+    60%      { transform: translateX(-3px); }
+    80%      { transform: translateX(3px); }
+}
+
+.gate-pin-input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    caret-color: transparent;
+    font-size: 16px;
+    cursor: text;
+    z-index: 2;
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.gate-error {
+    display: none;
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: rgba(180, 60, 60, .1);
+    border: 1px solid rgba(180, 60, 60, .25);
+    color: #b43c3c;
+    font-size: .85rem;
+    line-height: 1.4;
+}
+.gate-error.show { display: block; }
+
+.gate-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 20px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--btn-bg);
+    color: var(--text-primary);
+    font-size: .9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.gate-back:hover {
+    background: var(--btn-hover-bg);
+    color: var(--brand-color);
+    border-color: var(--brand-border);
+}
+.gate-back svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    .gate-wrap { min-height: calc(100vh - 32px); }
+}
+
+@media (max-width: 480px) {
+    .gate-wrap {
+        min-height: calc(100vh - 16px);
+        padding: 12px 0;
+    }
+    .gate-card h1 { font-size: 1.3rem !important; }
+    .gate-pin { gap: 8px; }
+    .gate-pin-cell {
+        width: 42px;
+        height: 50px;
+        font-size: 1.3rem;
+    }
+}
+
+
+
+
+
+
+/* ============================================================
+   КНОПКА "ВХОД / ВЫХОД" В ШАПКЕ
+   ============================================================ */
+
+/* Левая группа в шапке: [Вход] [палитра] */
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* Кнопка входа/выхода */
+.auth-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--glass-border);
+    background: var(--card-bg);
+    backdrop-filter: blur(12px) saturate(1.1);
+    -webkit-backdrop-filter: blur(12px) saturate(1.1);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.auth-btn svg {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+.auth-btn:hover {
+    background: var(--brand-light);
+    color: var(--brand-color);
+    border-color: var(--brand-border);
+    box-shadow: 0 4px 14px rgba(var(--brand-color-rgb), 0.12);
+}
+.auth-btn:focus-visible {
+    outline: 2px solid var(--text-primary);
+    outline-offset: 2px;
+}
+
+/* Адаптив */
+@media (max-width: 768px) {
+    .header-left { gap: 10px; }
+    .auth-btn {
+        padding: 6px 11px;
+        font-size: 0.8rem;
+        gap: 5px;
+    }
+    .auth-btn svg { width: 13px; height: 13px; }
+}
+
+@media (max-width: 480px) {
+    .header-left { gap: 8px; }
+    .auth-btn {
+        padding: 5px 9px;
+        font-size: 0.75rem;
+        gap: 4px;
+    }
+    .auth-btn svg { width: 12px; height: 12px; }
+}
+/* ============================================================
+   ЗАКРЫТЫЕ СТРАНИЦЫ: общие блоки (документы, объявления)
+   ============================================================ */
+
+/* Список документов — строки, а не плитки */
+.secret-doc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.secret-doc {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--glass-border);
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: var(--shadow-sm);
+    text-decoration: none;
+    color: inherit;
+    transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+}
+.secret-doc:hover {
+    transform: translateY(-2px);
+    background: var(--card-hover);
+    border-color: rgba(var(--brand-color-rgb), .20);
+    box-shadow: 0 8px 24px rgba(var(--brand-color-rgb), .08);
+}
+
+.secret-doc-icon {
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: var(--brand-light);
+    color: var(--brand-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.secret-doc-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.secret-doc-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.secret-doc-title {
+    font-size: .98rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+.secret-doc-meta {
+    font-size: .82rem;
+    color: var(--text-muted);
+}
+
+.secret-doc-action {
+    flex-shrink: 0;
+    color: var(--brand-color);
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+/* Информационный блок / объявление */
+.secret-notice {
+    margin: 0 0 16px;
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: var(--brand-light);
+    border: 1px solid var(--brand-border);
+    color: var(--text-secondary);
+    font-size: .92rem;
+    line-height: 1.55;
+}
+.secret-notice strong {
+    color: var(--brand-color);
+    font-weight: 700;
+}
+
+/* Пустое состояние */
+.secret-empty {
+    padding: 30px 20px;
+    text-align: center;
+    border: 1px dashed var(--glass-border);
+    border-radius: 14px;
+    color: var(--text-muted);
+    font-size: .9rem;
+}
+
+@media (max-width: 600px) {
+    .secret-doc {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+    .secret-doc-icon { width: 36px; height: 36px; flex-basis: 36px; }
+    .secret-doc-icon svg { width: 18px; height: 18px; }
+    .secret-doc-title { font-size: .92rem; }
+    .secret-doc-meta { font-size: .78rem; }
+    .secret-doc-action { font-size: .78rem; }
 }

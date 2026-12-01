@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 
-<div id="notification-container" popover="manual" aria-live="polite" aria-atomic="true"></div>
+
 
 <script>
 (function () {
@@ -27,9 +27,21 @@
 <body>
     <div id="page">
 <header>
-    <div class="header-top">
-        <!-- Слайдер переключения темы -->
-        <!-- ===== НОВЫЙ БЛОК theme-menu ===== -->
+<div class="header-top">
+
+    <div class="header-left">
+
+        <!-- 1. Кнопка "Вход" -->
+        <a href="gate.html" class="auth-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            <span>Вход в ЛК</span>
+        </a>
+
+        <!-- 2. Палитра + переключатель режима (как было) -->
         <div class="theme-menu" id="themeMenu">
             <button type="button" class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-label="Настройки темы оформления" title="Тема оформления">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -53,11 +65,14 @@
                 </button>
             </div>
         </div>
-        <!-- ===== КОНЕЦ НОВОГО БЛОКА ===== -->
-        <a href="index.html" class="logo">
-            <img id="logo" src="assets/logos/logo-light.png" alt="сайт Вячеслава Красноперова">
-        </a>
+
     </div>
+
+    <!-- 3. Логотип — на месте, справа -->
+    <a href="index.html" class="logo">
+        <img id="logo" src="assets/logos/logo-light.png" alt="сайт Вячеслава Красноперова">
+    </a>
+</div>
     <nav>
         <ul>
             <li><a href="index.html">Главная</a></li>
@@ -152,11 +167,11 @@
 	
     <div class="contact-card">
         <div class="contact-icon">
-            <img src="assets/logos/yadisk-logo.png" alt="Файлы Максима Б.">
+            <img src="assets\icons\icon-512.png" alt="Файлы Максима Б.">
         </div>
         <div class="contact-info">
             <h3>Файлообменник</h3>
-            <a href="https://disk.yandex.ru/d/_VnFDgGXKF_IxQ" target="_blank">Полный доступ (при наличии пароля)</a>
+            <a href="secret-resources.html">Полный доступ (при наличии пароля)</a>
         </div>
     </div>
 
@@ -168,7 +183,7 @@
         <div class="footer-content">
             <div class="copyright">
                 © 2026 г. Красноперов Вячеслав Андреевич. <br>
-                version 6.7.0.1.
+                version 6.7.4.
             </div>
             <div class="social-links">
                 <a href="mailto:vk.uspu@ya.ru" class="social-icon">
@@ -514,5 +529,6 @@
     });
 })();
 </script>
+<div id="notification-container" popover="manual" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

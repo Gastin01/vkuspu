@@ -30,8 +30,20 @@
 
 <header>
     <div class="header-top">
-        <!-- Слайдер переключения темы -->
-        <!-- ===== НОВЫЙ БЛОК theme-menu ===== -->
+
+    <div class="header-left">
+
+        <!-- 1. Кнопка "Вход" -->
+        <a href="gate.html" class="auth-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            <span>Вход в ЛК</span>
+        </a>
+
+        <!-- 2. Палитра + переключатель режима (как было) -->
         <div class="theme-menu" id="themeMenu">
             <button type="button" class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-label="Настройки темы оформления" title="Тема оформления">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -55,11 +67,14 @@
                 </button>
             </div>
         </div>
-        <!-- ===== КОНЕЦ НОВОГО БЛОКА ===== -->
-        <a href="index.html" class="logo">
-            <img id="logo" src="assets/logos/logo-light.png" alt="сайт Вячеслава Красноперова">
-        </a>
+
     </div>
+
+    <!-- 3. Логотип — на месте, справа -->
+    <a href="index.html" class="logo">
+        <img id="logo" src="assets/logos/logo-light.png" alt="сайт Вячеслава Красноперова">
+    </a>
+</div>
     <nav>
         <ul>
             <li><a href="index.html">Главная</a></li>
@@ -78,21 +93,27 @@
         <section class="media-mentions science-media-mentions" aria-labelledby="science-media-mentions-title">
             <div class="media-mentions-header science-media-mentions-header">
                 <h2 id="science-media-mentions-title">Упоминания в СМИ</h2>
-                <span class="result-count-header science-media-mentions-count" aria-live="polite">Показано: 4 из 7</span>
+                <span class="result-count-header science-media-mentions-count" aria-live="polite">Показано: 1–2 из 7</span>
             </div>
 
-            <div class="media-mentions-grid" id="scienceMediaMentionsExtra">
+            <div class="science-media-carousel" data-science-media-carousel>
+                <button class="science-media-carousel__nav science-media-carousel__nav--prev" type="button" aria-label="Предыдущие публикации">
+                    <span aria-hidden="true">‹</span>
+                </button>
+
+                <div class="science-media-carousel__viewport">
+                    <div class="science-media-carousel__track" id="scienceMediaMentionsExtra">
                 <article class="media-mention-card">
                     <div class="media-mention-photo media-mention-photo--one" role="img" aria-label="Фото публикации" style="background-image: url('assets/images/media/article1.jpg')">
 					</div>
                     <div class="media-mention-body">
                         <div class="media-mention-meta">
+                            <time class="media-mention-date">29 сентября 2026</time>
                             <span class="media-mention-views" aria-label="Количество просмотров">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                                 <span>48</span>
                             </span>
                         </div>
-                        <time class="media-mention-date">29 сентября 2026</time>
                         <h3>Студенты-математики УрГПУ приняли участие в XIV Информационной школе молодого ученого</h3>
                         <a class="media-mention-link" href="https://uspu.ru/news/studenty-matematiki-urgpu-prinyali-uchastie-v-xiv-informatsionnoy-shkole-molodogo-uchenogo-/?sphrase_id=680108" target="_blank">Перейти к публикации <span aria-hidden="true">↗</span></a>
                     </div>
@@ -103,12 +124,12 @@
 					</div>
                     <div class="media-mention-body">
                         <div class="media-mention-meta">
+                            <time class="media-mention-date">11 сентября 2026</time>
                             <span class="media-mention-views" aria-label="Количество просмотров">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                                 <span>189</span>
                             </span>
                         </div>
-                        <time class="media-mention-date">11 сентября 2026</time>
                         <h3>Студенты УрГПУ стали стипендиатами программы «Альфа Будущее Стипендии»</h3>
                         <a class="media-mention-link" href="https://uspu.ru/news/studenty-urgpu-stali-stipendiatami-programmy-alfa-budushchee-stipendii/?sphrase_id=680003" target="_blank">Перейти к публикации <span aria-hidden="true">↗</span></a>
                     </div>
@@ -119,83 +140,90 @@
 					</div>
                     <div class="media-mention-body">
                         <div class="media-mention-meta">
+                            <time class="media-mention-date">10 ноября 2025</time>
                             <span class="media-mention-views" aria-label="Количество просмотров">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                                 <span>193</span>
                             </span>
                         </div>
-                        <time class="media-mention-date">10 ноября 2025</time>
                         <h3>Преподаватель УрГПУ – член Оргкомитета ежегодной конференции-семинара, посвященного памяти Н.Н. Красовского</h3>
                         <a class="media-mention-link" href="https://uspu.ru/news/prepodavatel-urgpu-chlen-orgkomiteta-ezhegodnoy-konferentsii-seminara-posvyashchennogo-pamyati-n-n-k/?sphrase_id=680003" target="_blank">Перейти к публикации <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="media-mention-card media-mention-card--preview">
+                <article class="media-mention-card">
                     <div class="media-mention-photo media-mention-photo--one" role="img" aria-label="Фото публикации" style="background-image: url('assets/images/media/article4.jpg')">
 					</div>
                     <div class="media-mention-body">
                         <div class="media-mention-meta">
+                            <time class="media-mention-date">6 октября 2025</time>
                             <span class="media-mention-views" aria-label="Количество просмотров">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                                 <span>243</span>
                             </span>
                         </div>
-                        <time class="media-mention-date">6 октября 2025</time>
                         <h3>Студент УрГПУ представил инновационную методологию обучения математике на конференции ИШМУ-2025</h3>
                         <a class="media-mention-link" href="https://uspu.ru/news/student-urgpu-predstavil-innovatsionnuyu-metodologiyu-obucheniya-matematike-na-konferentsii-ishmu-20/?sphrase_id=680003" target="_blank">Перейти к публикации <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 	
-				<article class="media-mention-card media-mention-card--extra" hidden>
+				<article class="media-mention-card">
                     <div class="media-mention-photo media-mention-photo--one" role="img" aria-label="Фото публикации" style="background-image: url('assets/images/media/article5.jpg')">
 					</div>
                     <div class="media-mention-body">
                         <div class="media-mention-meta">
+                            <time class="media-mention-date">2 декабря 2024</time>
                             <span class="media-mention-views" aria-label="Количество просмотров">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                                 <span>262</span>
                             </span>
                         </div>
-                        <time class="media-mention-date">2 декабря 2024</time>
                         <h3>Студенты ИМФИ УрГПУ – победители конкурса НИРС в Казанском (Приволжском) федеральном университете</h3>
                         <a class="media-mention-link" href="https://uspu.ru/news/studenty-imfi-urgpu-pobediteli-konkursa-nirs-v-kazanskom-privolzhskom-federalnom-universitete/?sphrase_id=680003" target="_blank">Перейти к публикации <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>
 
-                <article class="media-mention-card media-mention-card--extra" hidden>
+                <article class="media-mention-card">
                     <div class="media-mention-photo media-mention-photo--one" role="img" aria-label="Фото публикации" style="background-image: url('assets/images/media/article6.jpeg')">
 					</div>
                     <div class="media-mention-body">
                         <div class="media-mention-meta">
+                            <time class="media-mention-date">31 мая 2024</time>
                             <span class="media-mention-views" aria-label="Количество просмотров">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                                 <span>526</span>
                             </span>
                         </div>
-                        <time class="media-mention-date">31 мая 2024</time>
                         <h3>Студент ИМФИ УрГПУ провел профориентационное занятие для десятиклассников МАОУ СОШ № 97 им. А. В. Гуменюка</h3>
                         <a class="media-mention-link" href="https://uspu.ru/news/student-imfi-urgpu-provel-proforientatsionnoe-zanyatie-dlya-desyatiklassnikov-maou-sosh-97-im-a-v-gu/?sphrase_id=680003" target="_blank">Перейти к публикации <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>	
 
-                <article class="media-mention-card media-mention-card--extra" hidden>
+                <article class="media-mention-card">
                     <div class="media-mention-photo media-mention-photo--one" role="img" aria-label="Фото публикации" style="background-image: url('assets/images/media/article7.jpg')">
 					</div>
                     <div class="media-mention-body">
                         <div class="media-mention-meta">
+                            <time class="media-mention-date">27 апреля 2024</time>
                             <span class="media-mention-views" aria-label="Количество просмотров">
                                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
                                 <span>603</span>
                             </span>
                         </div>
-                        <time class="media-mention-date">27 апреля 2024</time>
                         <h3>Исследования, проводимые в УрГПУ, представлены на международной конференции в Оренбурге</h3>
                         <a class="media-mention-link" href="https://uspu.ru/news/issledovaniya-provodimye-v-urgpu-predstavleny-na-mezhdunarodnoy-konferentsii-v-orenburge/?sphrase_id=680003" target="_blank">Перейти к публикации <span aria-hidden="true">↗</span></a>
                     </div>
                 </article>	
 				
+                    </div>
+                </div>
+
+                <button class="science-media-carousel__nav science-media-carousel__nav--next" type="button" aria-label="Следующие публикации">
+                    <span aria-hidden="true">›</span>
+                </button>
             </div>
-            <div class="media-mentions-more-wrap">
+
+            <div class="media-mentions-more-wrap science-media-carousel__more-wrap">
                 <button class="media-mentions-more lwm-button lwm-button-ghost" type="button" aria-expanded="false" aria-controls="scienceMediaMentionsExtra">Все публикации <span aria-hidden="true">→</span></button>
             </div>
         </section>
@@ -203,21 +231,168 @@
         (function () {
             const section = document.currentScript.previousElementSibling;
             if (!section) return;
-            const button = section.querySelector('.media-mentions-more');
-            const extra = section.querySelectorAll('.media-mention-card--extra');
-            if (!button || !extra.length) return;
-            button.addEventListener('click', function () {
-                const expanded = button.getAttribute('aria-expanded') === 'true';
-                extra.forEach(card => card.hidden = expanded);
-                section.classList.toggle('is-expanded', !expanded);
-                button.setAttribute('aria-expanded', String(!expanded));
-                const count = section.querySelector('.science-media-mentions-count');
-                if (count) count.textContent = expanded ? 'Показано: 4 из 7' : 'Показано: 7 из 7';
-                button.innerHTML = expanded ? 'Все публикации <span aria-hidden="true">→</span>' : 'Свернуть <span aria-hidden="true">←</span>';
+
+            const carousel = section.querySelector('[data-science-media-carousel]');
+            const viewport = section.querySelector('.science-media-carousel__viewport');
+            const track = section.querySelector('.science-media-carousel__track');
+            const count = section.querySelector('.science-media-mentions-count');
+            const prev = section.querySelector('.science-media-carousel__nav--prev');
+            const next = section.querySelector('.science-media-carousel__nav--next');
+            const toggle = section.querySelector('.media-mentions-more');
+            if (!carousel || !viewport || !track || !prev || !next || !toggle) return;
+
+            const originalCards = Array.from(track.children);
+            const total = originalCards.length;
+            if (!total) return;
+
+            let index = 0;
+            let visible = 2;
+            let gap = 14;
+            let timer = null;
+            let isExpanded = false;
+            let isAnimating = false;
+
+            const getVisible = () => window.matchMedia('(max-width: 680px)').matches ? 1 : 2;
+
+            const setCount = () => {
+                if (isExpanded) {
+                    count.textContent = 'Показано: 7 из 7';
+                    return;
+                }
+                const first = ((index % total) + total) % total;
+                const second = Math.min(first + visible, total);
+                count.textContent = `Показано: ${first + 1}–${second} из ${total}`;
+            };
+
+            const cardWidth = () => {
+                const w = viewport.clientWidth;
+                return visible === 1 ? w * 0.76 : (w - gap * 2) / 2.5;
+            };
+
+            const syncCardWidth = () => {
+                track.style.setProperty('--science-media-card-width', `${cardWidth()}px`);
+            };
+
+            const applyTransform = (animate = true) => {
+                syncCardWidth();
+                const width = cardWidth();
+                track.style.transition = animate ? '' : 'none';
+                track.style.transform = `translate3d(-${(index + visible) * (width + gap)}px, 0, 0)`;
+                if (!animate) {
+                    requestAnimationFrame(() => {
+                        track.style.transition = '';
+                    });
+                }
+                setCount();
+            };
+
+            const rebuild = () => {
+                visible = getVisible();
+                gap = parseFloat(getComputedStyle(track).gap) || 14;
+                track.innerHTML = '';
+
+                const before = originalCards.slice(-visible).map(card => card.cloneNode(true));
+                const after = originalCards.slice(0, visible).map(card => card.cloneNode(true));
+                before.concat(originalCards, after).forEach(card => track.appendChild(card));
+
+                index = 0;
+                applyTransform(false);
+            };
+
+            let resizeTimer = null;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    if (!isExpanded) {
+                        rebuild();
+                    }
+                }, 120);
             });
+
+            const move = (delta) => {
+                if (isExpanded || isAnimating) return;
+                isAnimating = true;
+                index += delta;
+                applyTransform(true);
+            };
+
+            track.addEventListener('transitionend', (event) => {
+                if (event.propertyName !== 'transform') return;
+                isAnimating = false;
+
+                if (index >= total) {
+                    index -= total;
+                    applyTransform(false);
+                } else if (index < 0) {
+                    index += total;
+                    applyTransform(false);
+                }
+            });
+
+            const startAutoplay = () => {
+                clearInterval(timer);
+                if (isExpanded || total <= visible) return;
+                timer = setInterval(() => move(1), 10000);
+            };
+
+            const stopAutoplay = () => clearInterval(timer);
+
+            next.addEventListener('click', () => { move(1); startAutoplay(); });
+            prev.addEventListener('click', () => { move(-1); startAutoplay(); });
+
+            carousel.addEventListener('mouseenter', stopAutoplay);
+            carousel.addEventListener('mouseleave', startAutoplay);
+            carousel.addEventListener('focusin', stopAutoplay);
+            carousel.addEventListener('focusout', () => {
+                if (!carousel.contains(document.activeElement)) startAutoplay();
+            });
+
+            let touchStartX = 0;
+            let touchDelta = 0;
+            viewport.addEventListener('touchstart', e => {
+                touchStartX = e.touches[0].clientX;
+                touchDelta = 0;
+                stopAutoplay();
+            }, {passive: true});
+            viewport.addEventListener('touchmove', e => {
+                touchDelta = e.touches[0].clientX - touchStartX;
+            }, {passive: true});
+            viewport.addEventListener('touchend', () => {
+                if (Math.abs(touchDelta) > 45) move(touchDelta < 0 ? 1 : -1);
+                startAutoplay();
+            }, {passive: true});
+
+            toggle.addEventListener('click', () => {
+                isExpanded = !isExpanded;
+                section.classList.toggle('is-expanded', isExpanded);
+                toggle.setAttribute('aria-expanded', String(isExpanded));
+                toggle.innerHTML = isExpanded
+                    ? 'Свернуть <span aria-hidden="true">←</span>'
+                    : 'Все публикации <span aria-hidden="true">→</span>';
+
+                if (isExpanded) {
+                    stopAutoplay();
+                    track.innerHTML = '';
+                    originalCards.forEach(card => track.appendChild(card.cloneNode(true)));
+                    track.style.transform = '';
+                    track.style.transition = '';
+                    setCount();
+                } else {
+                    rebuild();
+                    startAutoplay();
+                }
+            });
+
+            window.addEventListener('resize', () => {
+                const nextVisible = getVisible();
+                if (!isExpanded && nextVisible !== visible) rebuild();
+                else if (!isExpanded) applyTransform(false);
+            });
+
+            rebuild();
+            startAutoplay();
         })();
         </script>
-
 
     <section id="content">
         <!-- Заголовок и счётчик в одной строке -->
@@ -279,7 +454,7 @@
         <div class="footer-content">
             <div class="copyright">
                 © 2026 г. Красноперов Вячеслав Андреевич. <br>
-				version 6.7.0.1.
+				version 6.7.4.
             </div>
             <div class="social-links">
                 <a href="mailto:vk.uspu@ya.ru" class="social-icon">

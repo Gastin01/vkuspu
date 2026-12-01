@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ru">
+<script>
+(function () {
+    var color = localStorage.getItem('themeColor') || 'purple';
+    var mode = localStorage.getItem('themeMode') || 'light';
+    document.documentElement.classList.add('color-' + color);
+    if (mode === 'dark') document.documentElement.classList.add('dark-theme');
+})();
+</script>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Закрытый раздел</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="gate-wrap">
+    <div class="theory-card gate-card">
+
+        <div class="gate-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+        </div>
+
+        <h1>Закрытый раздел</h1>
+        <p>Введите пароль, который вам выдали</p>
+
+        <div class="gate-pin-wrap">
+            <div class="gate-pin" id="gatePin" aria-hidden="true"></div>
+            <input type="password" id="gatePinInput" class="gate-pin-input"
+                   autocomplete="off" autocapitalize="off" autocorrect="off"
+                   spellcheck="false" aria-label="Пароль" autofocus>
+        </div>
+
+        <div class="gate-error" id="gateError" role="alert">
+            Неверный пароль. Попробуйте ещё раз.
+        </div>
+
+        <a href="index.html" class="gate-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"/>
+                <polyline points="12 19 5 12 12 5"/>
+            </svg>
+            Вернуться на главную
+        </a>
+    </div>
+</div>
+
+<script>
+(function () {
+    /* ============================================================
+       КАРТА ПАРОЛЕЙ
+       ------------------------------------------------------------
+       Ключ   — пароль, который вводит пользователь.
+       Значение — объект:
+         url   : куда перенаправить после правильного ввода
+         role  : метка роли (сохраняется в localStorage) —
+                 пригодится, чтобы на целевой странице решить,
+                 кому что показывать
+       ------------------------------------------------------------
+       ⚠️ Все пароли видны в исходнике страницы. Это «мягкий шлюз»,
+       а не настоящая защита. Для реального доступа нужен сервер.
+       ============================================================ */
+    const ROUTES = {
+        "1100": { url: "secret-resources.html",       role: "students" },
+        "2026": { url: "secret-ege.html",        role: "teachers" },
+        "3300": { url: "secret-admin.html",           role: "admin"    }
+    };
+
+    const ACCESS_HOURS = 1;
+    const SESSION_KEY  = "gateAccessUntil";
+    const ROLE_KEY     = "gateRole";
+
+    /* Если уже входили недавно — уводим на сохранённую страницу */
+    (function () {
+        const until = Number(localStorage.getItem(SESSION_KEY) || 0);
+        const role  = localStorage.getItem(ROLE_KEY);
+        if (until > Date.now() && role) {
+            const entry = Object.values(ROUTES).find(r => r.role === role);
+            if (entry) {
+                location.replace(entry.url);
+                return;
+            }
+        }
+    })();
+
+    /* Длина PIN-поля = самый длинный пароль среди всех */
+    const MAX_LEN = Math.max(...Object.keys(ROUTES).map(p => p.length));
+
+    const pinContainer = document.getElementById('gatePin');
+    const pinInput     = document.getElementById('gatePinInput');
+    const errorEl      = document.getElementById('gateError');
+
+    const cells = [];
+    for (let i = 0; i < MAX_LEN; i++) {
+        const cell = document.createElement('div');
+        cell.className = 'gate-pin-cell';
+        pinContainer.appendChild(cell);
+        cells.push(cell);
+    }
+    pinInput.setAttribute('maxlength', MAX_LEN);
+
+    function updateCells() {
+        const len = pinInput.value.length;
+        cells.forEach((cell, i) => {
+            cell.textContent = i < len ? '•' : '';
+            cell.classList.toggle('is-active',
+                i === len && document.activeElement === pinInput);
+        });
+    }
+
+    function resetCells() {
+        pinInput.value = '';
+        cells.forEach(cell => {
+            cell.textContent = '';
+            cell.classList.remove('is-error', 'is-active');
+        });
+    }
+
+    function showError() {
+        cells.forEach(cell => cell.classList.add('is-error'));
+        errorEl.classList.add('show');
+        pinInput.readOnly = true;
+        setTimeout(() => {
+            resetCells();
+            errorEl.classList.remove('show');
+            pinInput.readOnly = false;
+            pinInput.focus();
+        }, 550);
+    }
+
+    function tryMatch() {
+        const value = pinInput.value;
+        /* Есть совпадение с одним из паролей — пускаем */
+        if (Object.prototype.hasOwnProperty.call(ROUTES, value)) {
+            const entry = ROUTES[value];
+            localStorage.setItem(SESSION_KEY,
+                String(Date.now() + ACCESS_HOURS * 3600 * 1000));
+            localStorage.setItem(ROLE_KEY, entry.role);
+            location.replace(entry.url);
+            return;
+        }
+        /* Набрали максимум — гарантированно промах */
+        if (value.length >= MAX_LEN) {
+            showError();
+        }
+    }
+
+    pinInput.addEventListener('input', () => {
+        if (pinInput.value.length > MAX_LEN) {
+            pinInput.value = pinInput.value.slice(0, MAX_LEN);
+        }
+        cells.forEach(cell => cell.classList.remove('is-error'));
+        errorEl.classList.remove('show');
+        updateCells();
+
+        /* Небольшая задержка, чтобы последняя точка успела отрисоваться */
+        setTimeout(tryMatch, 80);
+    });
+
+    pinInput.addEventListener('focus', updateCells);
+    pinInput.addEventListener('blur', updateCells);
+
+    setTimeout(() => pinInput.focus(), 80);
+})();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js');
+}
+</script>
+
+</body>
+</html>

@@ -34,54 +34,50 @@
 <div id="page">
 <header>
 <div class="header-top">
-<!-- Слайдер переключения темы -->
-<!-- ===== НОВЫЙ БЛОК theme-menu ===== -->
-<div class="theme-menu" id="themeMenu">
-<button aria-expanded="false" aria-haspopup="true" aria-label="Настройки темы оформления" class="theme-trigger" id="themeTrigger" title="Тема оформления" type="button">
-<svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" viewbox="0 0 24 24">
-<path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z">
-</path>
-<circle cx="13.5" cy="6.5" fill="currentColor" r="1" stroke="none">
-</circle>
-<circle cx="17.5" cy="10.5" fill="currentColor" r="1" stroke="none">
-</circle>
-<circle cx="8.5" cy="7.5" fill="currentColor" r="1" stroke="none">
-</circle>
-<circle cx="6.5" cy="12.5" fill="currentColor" r="1" stroke="none">
-</circle>
-</svg>
-</button>
-<div aria-label="Выбор темы оформления" class="theme-panel" id="themePanel" role="group">
-<button aria-label="Фиолетовый акцент" class="theme-dot" data-color="purple" title="Фиолетовый" type="button">
-</button>
-<button aria-label="Оранжевый акцент" class="theme-dot" data-color="orange" title="Оранжевый" type="button">
-</button>
-<button aria-label="Акцент «Океан»" class="theme-dot" data-color="ocean" title="Океан" type="button">
-</button>
-<button aria-label="Акцент «Изумруд»" class="theme-dot" data-color="emerald" title="Изумруд" type="button">
-</button>
-<button aria-label="Акцент «Роза»" class="theme-dot" data-color="rose" title="Роза" type="button">
-</button>
-<span aria-hidden="true" class="theme-divider">
-</span>
-<button aria-label="Переключить светлый или тёмный режим" aria-pressed="false" class="mode-toggle" id="modeToggle" title="Светлый / тёмный режим" type="button">
-<svg class="icon-sun" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<circle cx="12" cy="12" r="4">
-</circle>
-<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41">
-</path>
-</svg>
-<svg class="icon-moon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
-<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z">
-</path>
-</svg>
-</button>
-</div>
-</div>
-<!-- ===== КОНЕЦ НОВОГО БЛОКА ===== -->
-<a class="logo" href="index.html">
-<img alt="сайт Вячеслава Красноперова" id="logo" src="assets/logos/logo-light.png"/>
-</a>
+
+    <div class="header-left">
+
+        <!-- 1. Кнопка "Вход" -->
+        <a href="gate.html" class="auth-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
+                <polyline points="10 17 15 12 10 7"/>
+                <line x1="15" y1="12" x2="3" y2="12"/>
+            </svg>
+            <span>Вход в ЛК</span>
+        </a>
+
+        <!-- 2. Палитра + переключатель режима (как было) -->
+        <div class="theme-menu" id="themeMenu">
+            <button type="button" class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-label="Настройки темы оформления" title="Тема оформления">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                    <circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+                    <circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+            </button>
+            <div class="theme-panel" id="themePanel" role="group" aria-label="Выбор темы оформления">
+                <button type="button" class="theme-dot" data-color="purple" title="Фиолетовый" aria-label="Фиолетовый акцент"></button>
+                <button type="button" class="theme-dot" data-color="orange" title="Оранжевый" aria-label="Оранжевый акцент"></button>
+                <button type="button" class="theme-dot" data-color="ocean" title="Океан" aria-label="Акцент «Океан»"></button>
+                <button type="button" class="theme-dot" data-color="emerald" title="Изумруд" aria-label="Акцент «Изумруд»"></button>
+                <button type="button" class="theme-dot" data-color="rose" title="Роза" aria-label="Акцент «Роза»"></button>
+                <span class="theme-divider" aria-hidden="true"></span>
+                <button type="button" class="mode-toggle" id="modeToggle" title="Светлый / тёмный режим" aria-label="Переключить светлый или тёмный режим" aria-pressed="false">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 3. Логотип — на месте, справа -->
+    <a href="index.html" class="logo">
+        <img id="logo" src="assets/logos/logo-light.png" alt="сайт Вячеслава Красноперова">
+    </a>
 </div>
 <nav>
 <ul>
@@ -707,7 +703,7 @@
 <div class="copyright">
       © 2026 г. Красноперов Вячеслав Андреевич.
       <br/>
-      version 6.7.0.1.
+      version 6.7.4.
      </div>
 <div class="social-links">
 <a class="social-icon" href="mailto:vk.uspu@ya.ru">
