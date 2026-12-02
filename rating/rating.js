@@ -1,4 +1,4 @@
-<link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">(() => {
+(() => {
 "use strict";
 const KEY="kanavalovRating.v1";
 const studentsSeed=window.RATING_INITIAL_STUDENTS||[];
@@ -21,7 +21,7 @@ function metricsFor(studentId,sessions){let algebra=0,geometry=0,behavior=0,fina
  sessions.forEach(s=>{const r=s.results?.[studentId];if(!r||r.absent)return;const a=Number(r.a1)||0,b=Number(r.a2)||0,g=Number(r.geo)||0,beh=Number(r.behavior)||0,fin=Number(r.final)||0,st=(Number(r.st1)||0)+(Number(r.st2)||0)+(Number(r.st3)||0);algebra+=a+b;geometry+=g;behavior+=beh;final+=fin;status+=st;total+=a+b+g+beh+fin+st;classes++;});return {algebra,geometry,behavior,final,status,total,classes};}
 function rankingRows(sessions=periodSessions()){return state.students.map(st=>({student:st,...metricsFor(st.id,sessions)}));}
 function fmt(n){return Number.isInteger(n)?String(n):Number(n).toFixed(1).replace(".",",");}
-function heading(title,sub,extra=""){return `<div class="page-heading"><div><div class="eyebrow">Авторские курсы Андрея Александровича Коновалова</div><h1>${title}</h1><p>${sub}</p></div>${extra}</div>`;}
+function heading(title,sub,extra=""){return `<div class="page-heading"><div><div class="eyebrow">Авторский курс Андрея Александровича Коновалова</div><h1>${title}</h1><p>${sub}</p></div>${extra}</div>`;}
 function rankTable(rows,metric){const sorted=[...rows].sort((a,b)=>(b[metric]-a[metric])||a.student.name.localeCompare(b.student.name,"ru"));return `<table class="rating-table ranking-wide"><thead><tr><th>Место</th><th>Ученик</th><th><button class="sort-head ${sortMetric==="total"?"chosen":""}" data-sort="total">Общий ${sortMetric==="total"?(sortDirection==="desc"?"↓":"↑"):"↕"}</button></th><th><button class="sort-head ${sortMetric==="algebra"?"chosen":""}" data-sort="algebra">Алгебра ${sortMetric==="algebra"?(sortDirection==="desc"?"↓":"↑"):"↕"}</button></th><th><button class="sort-head ${sortMetric==="geometry"?"chosen":""}" data-sort="geometry">Геометрия ${sortMetric==="geometry"?(sortDirection==="desc"?"↓":"↑"):"↕"}</button></th><th>Занятий</th></tr></thead><tbody>${sorted.sort((a,b)=>((a[sortMetric]-b[sortMetric])*(sortDirection==="desc"?-1:1))||a.student.name.localeCompare(b.student.name,"ru")).map((r,i)=>`<tr><td class="rank-number">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</td><td class="student-name">${esc(r.student.name)}</td><td class="points">${fmt(r.total)}</td><td>${fmt(r.algebra)}</td><td>${fmt(r.geometry)}</td><td class="muted">${r.classes}</td></tr>`).join("")}</tbody></table>`;}
 function monthLabel(ym){return dateObj(ym+"-01").toLocaleDateString("ru-RU",{month:"long",year:"numeric"});}
 function shiftCalendar(delta){const d=dateObj(calendarMonth+"-01");d.setMonth(d.getMonth()+delta);calendarMonth=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`;}
