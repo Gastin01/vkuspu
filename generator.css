@@ -1,6 +1,5 @@
 /* ============================================================
    ГЕНЕРАТОР КВАДРАТНЫХ УРАВНЕНИЙ
-   Использует переменные из style.css
    ============================================================ */
 
 .gen-layout {
@@ -27,8 +26,7 @@
     color: var(--text-secondary);
 }
 
-/* ---------- Сетка 2×2 для методов ---------- */
-
+/* Сетка 2×2 */
 .gen-methods-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -42,8 +40,6 @@
     border: 1px solid var(--glass-border);
     border-left: 4px solid var(--brand-color);
 }
-
-/* Разные цвета полосок — для наглядности (в духе .level-badge) */
 .method-block.discriminantEven { border-left-color: #339af0; }
 .method-block.discriminantOdd  { border-left-color: #7048e8; }
 .method-block.sumZero          { border-left-color: #2e7d32; }
@@ -63,9 +59,7 @@
     margin-bottom: 8px;
     flex-wrap: wrap;
 }
-.field-row:last-child {
-    margin-bottom: 0;
-}
+.field-row:last-child { margin-bottom: 0; }
 
 .field-row label {
     font-size: .85rem;
@@ -73,6 +67,7 @@
     font-weight: 500;
 }
 
+/* Стилизация инпутов (убирают белые прямоугольники) */
 .field-row input[type="number"] {
     width: 74px;
     min-height: 36px;
@@ -91,30 +86,18 @@
     border-color: var(--brand-color);
     box-shadow: 0 3px 12px rgba(var(--brand-color-rgb), .12);
 }
+.field-row input.percent-input { width: 58px; }
 
-.field-row input.percent-input {
-    width: 58px;
-}
-
-/* ---------- Параметры генерации ---------- */
-
+/* Параметры */
 .gen-params {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 14px 24px;
 }
-.gen-params .field-row {
-    margin: 0;
-}
-.gen-params input[type="number"] {
-    width: 84px;
-}
-.gen-params .field-row label {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
+.gen-params .field-row { margin: 0; }
+.gen-params input[type="number"] { width: 84px; }
+.gen-params .field-row label { display: flex; align-items: center; gap: 6px; }
 .gen-params input[type="checkbox"] {
     width: 16px;
     height: 16px;
@@ -126,8 +109,7 @@
     min-width: 180px;
 }
 
-/* ---------- Индикатор суммы ---------- */
-
+/* Индикатор суммы */
 .sum-indicator {
     margin-top: 14px;
     padding: 8px 12px;
@@ -136,7 +118,6 @@
     font-weight: 700;
     text-align: center;
     border: 1px solid;
-    transition: background .2s, color .2s, border-color .2s;
 }
 .sum-indicator.ok {
     background: rgba(28, 124, 84, .12);
@@ -154,17 +135,13 @@ html.dark-theme .sum-indicator.ok {
     border-color: rgba(180, 60, 60, .3);
 }
 
-/* ---------- Сообщения ---------- */
-
+/* Сообщения */
 .gen-messages {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
-.gen-messages:empty {
-    display: none;
-}
-
+.gen-messages:empty { display: none; }
 .message {
     padding: 10px 14px;
     border-radius: 10px;
@@ -182,9 +159,7 @@ html.dark-theme .sum-indicator.ok {
     border-color: rgba(249, 168, 37, .35);
     color: #8a6d00;
 }
-html.dark-theme .message.warning {
-    color: #ffe082;
-}
+html.dark-theme .message.warning { color: #ffe082; }
 .message.success {
     background: rgba(28, 124, 84, .12);
     border-color: rgba(28, 124, 84, .3);
@@ -196,33 +171,28 @@ html.dark-theme .message.success {
     color: #4fd48a;
 }
 
-/* ---------- Результаты ---------- */
-
+/* Результаты */
 .gen-results {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
-
 .gen-results-head {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 16px 24px;   /* 16px по вертикали, 24px по горизонтали — чтобы заголовок и кнопки не слипались */
+    gap: 16px 24px;
     margin: 0;
 }
-
 .gen-results-head h2 {
     margin: 0 !important;
     font-size: 1.15rem !important;
 }
-
 .gen-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;        /* небольшой отступ между самими кнопками */
-}p: 8px;
+    gap: 10px;
 }
 
 .equations-panel {
@@ -235,35 +205,28 @@ html.dark-theme .message.success {
     max-height: 650px;
     overflow-y: auto;
 }
-/* Заменяем блок .equation-item и ниже */
+
 .equation-item {
     display: flex;
-    align-items: center; /* было baseline, из-за чего KaTeX съезжал */
+    align-items: center;
     gap: 10px;
     padding: 14px 18px;
     border-bottom: 1px solid var(--glass-border);
     font-size: 1rem;
     color: var(--text-primary);
 }
-.equation-item:last-child {
-    border-bottom: none;
-}
-.equation-item:nth-child(odd) {
-    background: rgba(255, 255, 255, .03);
-}
+.equation-item:last-child { border-bottom: none; }
+.equation-item:nth-child(odd) { background: rgba(255, 255, 255, .03); }
 
 .equation-index {
     color: var(--text-muted);
     font-weight: 700;
-    min-width: 24px; /* Было 28px, чуть уменьшили */
+    min-width: 24px;
 }
-
 .equation-text {
-    flex: 1; /* Растягивает блок ровно в центр */
+    flex: 1;
     min-width: 0;
 }
-
-/* Блок ответов */
 .answer-text {
     display: none;
     margin-left: 20px;
@@ -271,56 +234,24 @@ html.dark-theme .message.success {
     text-align: right;
     font-size: 0.95rem;
 }
-
 .equations-panel.answers-visible .answer-text {
-    display: block; /* inline плохо работает с KaTeX во flex */
+    display: block;
 }
 
-/* Твики для KaTeX */
-.katex {
-    font-size: 1.05em;
-}
-.katex-display {
-    margin: 0;
-}
+.katex { font-size: 1.05em; }
+.katex-display { margin: 0; }
 
-/* ---------- Адаптив ---------- */
-
+/* Адаптив */
 @media (max-width: 900px) {
-    .gen-methods-grid {
-        grid-template-columns: 1fr;
-    }
-    #generateBtn {
-        margin-left: 0;
-        width: 100%;
-    }
+    .gen-methods-grid { grid-template-columns: 1fr; }
+    #generateBtn { margin-left: 0; width: 100%; }
 }
-
 @media (max-width: 600px) {
     .gen-section { padding: 16px; }
     .method-block { padding: 12px 14px; }
-    .gen-params {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 12px;
-    }
-    .equation-item {
-        flex-wrap: wrap;
-        gap: 6px;
-        padding: 10px 14px;
-        font-size: .88rem;
-    }
-    .answer-text {
-        flex-basis: 100%;
-        text-align: left;
-        margin-left: 0;
-        margin-top: 4px;
-    }
-    .gen-actions {
-        width: 100%;
-    }
-    .gen-actions .lwm-button {
-        flex: 1 1 0;
-        min-width: 0;
-    }
+    .gen-params { flex-direction: column; align-items: stretch; gap: 12px; }
+    .equation-item { flex-wrap: wrap; gap: 6px; padding: 10px 14px; font-size: .88rem; }
+    .answer-text { flex-basis: 100%; text-align: left; margin-left: 0; margin-top: 4px; }
+    .gen-actions { width: 100%; }
+    .gen-actions .lwm-button { flex: 1 1 0; min-width: 0; }
 }

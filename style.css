@@ -3445,7 +3445,7 @@ nav li a.nav-sec {
 
 /* ----- Общие свойства значка ----- */
 nav li a.nav-sec::after {
-    content: "СКРЫТАЯ";
+    content: "ОТДЕЛЬНЫЙ ПОРТАЛ";
     position: absolute;
     top: -6px;
     right: -8px;

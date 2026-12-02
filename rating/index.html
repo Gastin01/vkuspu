@@ -18,6 +18,29 @@
       if(m==='dark')document.documentElement.classList.add('dark-theme');
     }catch(e){}})();
   </script>
+  <style>
+    /* Стили для правильного выравнивания в шапке рейтинга */
+    .rating-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    /* Переключатель темы, который открывается ВЛЕВО */
+    .theme-menu.theme-menu-left .theme-panel {
+      left: auto;
+      right: 0;
+      transform-origin: right center;
+    }
+    
+    /* Стили для кнопки выхода, чтобы она не прыгала */
+    .rating-header-actions .auth-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
 </head>
 <body>
 <div id="page" class="rating-page">
@@ -26,11 +49,47 @@
       <div class="rating-mark">К</div>
       <div><div class="rating-brand-title">Авторский курс Андрея Александровича Коновалова</div><div class="rating-brand-subtitle">МАТЕМАТИКА · РЕЙТИНГ УЧЕНИКОВ</div></div>
     </div>
+    
     <div class="rating-header-actions">
-      <span class="local-save-indicator"><i></i> Локальное сохранение</span>
-      <button class="rating-icon-btn" id="themeToggle" title="Переключить тему" aria-label="Переключить тему">◐</button>
+       <!-- <span class="local-save-indicator"><i></i> Локальное сохранение</span> -->
+      
+      <!-- Полноценный переключатель темы (раскрывается ВЛЕВО) -->
+      <div class="theme-menu theme-menu-left" id="themeMenu">
+        <button type="button" class="theme-trigger" id="themeTrigger" aria-haspopup="true" aria-expanded="false" aria-label="Настройки темы" title="Тема">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/>
+                <circle cx="13.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="17.5" cy="10.5" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="8.5" cy="7.5" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="6.5" cy="12.5" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+        </button>
+        <div class="theme-panel" id="themePanel" role="group" aria-label="Выбор темы оформления">
+            <button type="button" class="theme-dot" data-color="purple" title="Фиолетовый" aria-label="Фиолетовый акцент"></button>
+            <button type="button" class="theme-dot" data-color="orange" title="Оранжевый" aria-label="Оранжевый акцент"></button>
+            <button type="button" class="theme-dot" data-color="ocean" title="Океан" aria-label="Акцент «Океан»"></button>
+            <button type="button" class="theme-dot" data-color="emerald" title="Изумруд" aria-label="Акцент «Изумруд»"></button>
+            <button type="button" class="theme-dot" data-color="rose" title="Роза" aria-label="Акцент «Роза»"></button>
+            <span class="theme-divider" aria-hidden="true"></span>
+            <button type="button" class="mode-toggle" id="modeToggle" title="Светлый / тёмный режим" aria-label="Переключить светлый или тёмный режим" aria-pressed="false">
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+        </div>
+      </div>
+
+      <!-- Кнопка Выход (если это публичная страница, поменяйте href="gate.html" на href="index.html") -->
+      <a href="../secret-ege.html" class="auth-btn" id="logoutBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+            <polyline points="16 17 21 12 16 7"/>
+            <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        <span>Выход</span>
+      </a>
     </div>
   </header>
+  
   <main id="content" class="rating-app">
     <section class="rating-workspace">
       <div class="rating-sidebar">
@@ -48,10 +107,121 @@
       </section>
     </section>
   </main>
+  
   <footer class="rating-footer">Авторский курс Андрея Александровича Коновалова · Математика · Рейтинг учеников</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script>window.RATING_INITIAL_STUDENTS = ["Авдонин Иван", "Анфёрова Анастасия", "Артёмов Тимофей", "Асманкин Арсений", "Босенко Георгий", "Веденеева Дарья", "Витман Злата", "Возжаева Софья", "Горбунова Алена", "Диколенко Ульяна", "Димитров Константин", "Думан Наум", "Ермакова Арина", "Есин Артём", "Ильичев Алексей", "Казанович Павел", "Кириян Лев", "Киселев Денис", "Ключагин Даниил", "Колбин Всеволод", "Коновалов Владимир", "Копытов Никита", "Кротинова Екатерина", "Лукьянов Андрей", "Мичкова Дарья", "Мурашко Иван", "Ненашев Александр", "Николаева Мария", "Панов Кирилл", "Пешков Алексей", "Подкин Артём", "Половинчик Никита", "Посохина Алиса", "Радионова Катя", "Савин Леонид", "Ставицкая Алиса", "Суханова Татьяна", "Табалаев Лев", "Тыщенко Александр", "Фимушкин Матвей", "Фоменков Юрий", "Часыгов Сулейман", "Червяков Лев", "Шторк Даниил", "Шторк Матвей"];</script>
+
+<script>
+window.RATING_INITIAL_STUDENTS = ["Авдонин Иван", "Анфёрова Анастасия", "Артёмов Тимофей", "Асманкин Арсений", "Босенко Георгий", "Веденеева Дарья", "Витман Злата", "Возжаева Софья", "Горбунова Алена", "Диколенко Ульяна", "Димитров Константин", "Думан Наум", "Ермакова Арина", "Есин Артём", "Ильичев Алексей", "Казанович Павел", "Кириян Лев", "Киселев Денис", "Ключагин Даниил", "Колбин Всеволод", "Коновалов Владимир", "Копытов Никита", "Кротинова Екатерина", "Лукьянов Андрей", "Мичкова Дарья", "Мурашко Иван", "Ненашев Александр", "Николаева Мария", "Панов Кирилл", "Пешков Алексей", "Подкин Артём", "Половинчик Никита", "Посохина Алиса", "Радионова Катя", "Савин Леонид", "Ставицкая Алиса", "Суханова Татьяна", "Табалаев Лев", "Тыщенко Александр", "Фимушкин Матвей", "Фоменков Юрий", "Часыгов Сулейман", "Червяков Лев", "Шторк Даниил", "Шторк Матвей"];
+</script>
+
+<!-- Скрипт переключения темы -->
+<script>
+(function() {
+    const COLORS = ['purple', 'orange', 'ocean', 'emerald', 'rose'];
+    const root = document.documentElement;
+    const dots = document.querySelectorAll('.theme-dot');
+    const modeToggle = document.getElementById('modeToggle');
+    const menu = document.getElementById('themeMenu');
+    const trigger = document.getElementById('themeTrigger');
+
+    function applyColor(color) {
+        if (!COLORS.includes(color)) color = 'purple';
+        COLORS.forEach(c => root.classList.remove('color-' + c));
+        root.classList.add('color-' + color);
+        dots.forEach(dot => {
+            const isActive = dot.dataset.color === color;
+            dot.classList.toggle('active', isActive);
+            dot.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        });
+        localStorage.setItem('themeColor', color);
+    }
+
+    function applyMode(mode) {
+        const isDark = mode === 'dark';
+        root.classList.toggle('dark-theme', isDark);
+        if (modeToggle) modeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+        localStorage.setItem('themeMode', mode);
+    }
+
+    applyColor(localStorage.getItem('themeColor') || 'purple');
+    applyMode(localStorage.getItem('themeMode') || 'light');
+
+    dots.forEach(dot => dot.addEventListener('click', function() {
+        applyColor(this.dataset.color);
+    }));
+
+    if (modeToggle) {
+        modeToggle.addEventListener('click', function() {
+            const isDark = root.classList.contains('dark-theme');
+            applyMode(isDark ? 'light' : 'dark');
+        });
+    }
+
+    if (menu && trigger) {
+        trigger.addEventListener('click', function() {
+            const isOpen = menu.classList.toggle('open');
+            trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', function(e) {
+            if (!menu.contains(e.target)) {
+                menu.classList.remove('open');
+                trigger.setAttribute('aria-expanded', 'false');
+            }
+        });
+        menu.addEventListener('click', function(e) {
+            if (e.target.closest('.theme-dot') || e.target.closest('.mode-toggle')) {
+                setTimeout(() => {
+                    menu.classList.remove('open');
+                    trigger.setAttribute('aria-expanded', 'false');
+                }, 150);
+            }
+        });
+    }
+})();
+</script>
+
+<!-- Обработчик кнопки Выход -->
+<script>
+document.getElementById("logoutBtn").addEventListener("click", function (e) {
+    e.preventDefault(); // Всегда перехватываем клик, чтобы успеть скачать файл
+
+    // 1. Пытаемся скачать резервную копию
+    try {
+        const data = localStorage.getItem("kanavalovRating.v1");
+        if (data) {
+            const blob = new Blob([data], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            
+            // Формируем красивую дату для названия файла
+            const d = new Date();
+            const dateStr = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+            a.download = `rating-backup-${dateStr}.json`;
+            
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+    } catch (err) {
+        console.error("Не удалось скачать резервную копию", err);
+    }
+
+    // 2. Очищаем токены доступа
+    localStorage.removeItem("gateAccessUntil");
+    localStorage.removeItem("gateRole");
+    
+    // 3. Переходим на страницу ЕГЭ (с задержкой 500мс, чтобы файл успел скачаться)
+    setTimeout(() => {
+        location.href = "../secret-ege.html";
+    }, 500);
+});
+</script>
+
+
 <script src="rating.js"></script>
 </body>
 </html>
