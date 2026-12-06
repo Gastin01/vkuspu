@@ -4,12 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#4a2c7a">
-  <title>Авторские курсы Андрея Александровича Коновалова — рейтинг учеников</title>
+  <title>Рейтинг учеников</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="rating.css">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="../css/rating.css">
+  <link rel="manifest" href="../manifest.json">
+  <link rel="icon" href="../assets/icons/favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="../assets/icons/apple-icon-180.png">
   <script>
     (function(){try{
       const c=localStorage.getItem('themeColor')||'purple';
@@ -46,8 +49,14 @@
 <div id="page" class="rating-page">
   <header class="rating-header">
     <div class="rating-brand">
-      <div class="rating-mark">К</div>
-      <div><div class="rating-brand-title">Авторские курсы Андрея Александровича Коновалова</div><div class="rating-brand-subtitle">МАТЕМАТИКА · РЕЙТИНГ УЧЕНИКОВ</div></div>
+      <div class="rating-mark">
+    <img
+        id="courseLogo"
+        src="../assets/logos/logo-light-courses.png"
+        alt="Логотип курсов"
+    >
+</div>
+      <div><div class="rating-brand-title">РЕЙТИНГ ОБУЧАЮЩИХСЯ</div><div class="rating-brand-subtitle">МАТЕМАТИКА</div></div>
     </div>
     
     <div class="rating-header-actions">
@@ -93,7 +102,7 @@
   <main id="content" class="rating-app">
     <section class="rating-workspace">
       <div class="rating-sidebar">
-        <div class="workspace-caption">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+        
         <nav class="workspace-nav" aria-label="Рабочее пространство">
           <button class="nav-item active" data-page="ratings"><span>♛</span> Рейтинг</button>
           <button class="nav-item" data-page="import"><span>⇧</span> Внести результаты</button>
@@ -108,7 +117,7 @@
     </section>
   </main>
   
-  <footer class="rating-footer">Авторские курсы Андрея Александровича Коновалова · Математика · Рейтинг учеников</footer>
+  <footer class="rating-footer">Рейтинг учеников</footer>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -139,11 +148,26 @@ window.RATING_INITIAL_STUDENTS = ["Авдонин Иван", "Анфёрова �
     }
 
     function applyMode(mode) {
-        const isDark = mode === 'dark';
-        root.classList.toggle('dark-theme', isDark);
-        if (modeToggle) modeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-        localStorage.setItem('themeMode', mode);
+    const isDark = mode === 'dark';
+    root.classList.toggle('dark-theme', isDark);
+
+    if (modeToggle) {
+        modeToggle.setAttribute(
+            'aria-pressed',
+            isDark ? 'true' : 'false'
+        );
     }
+
+    const courseLogo = document.getElementById('courseLogo');
+
+    if (courseLogo) {
+        courseLogo.src = isDark
+            ? '../assets/logos/logo-dark-courses.png'
+            : '../assets/logos/logo-light-courses.png';
+    }
+
+    localStorage.setItem('themeMode', mode);
+}
 
     applyColor(localStorage.getItem('themeColor') || 'purple');
     applyMode(localStorage.getItem('themeMode') || 'light');
@@ -209,10 +233,9 @@ document.getElementById("logoutBtn").addEventListener("click", function (e) {
     } catch (err) {
         console.error("Не удалось скачать резервную копию", err);
     }
+    // 2. Сохраняем общую сессию: возвращаемся в Secret EGE,
+    //    не выполняя полный выход из защищённой части сайта.
 
-    // 2. Очищаем токены доступа
-    localStorage.removeItem("gateAccessUntil");
-    localStorage.removeItem("gateRole");
     
     // 3. Переходим на страницу ЕГЭ (с задержкой 500мс, чтобы файл успел скачаться)
     setTimeout(() => {
@@ -222,6 +245,6 @@ document.getElementById("logoutBtn").addEventListener("click", function (e) {
 </script>
 
 
-<script src="rating.js"></script>
+<script src="../js/rating.js"></script>
 </body>
 </html>

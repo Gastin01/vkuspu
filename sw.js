@@ -1,4 +1,4 @@
-const CACHE_NAME = 'site-cache-v6.7.0.1.';
+const CACHE_NAME = 'site-cache-v6.7.4-structure1';
 
 const urlsToCache = [
   './',
@@ -11,8 +11,14 @@ const urlsToCache = [
   './lwm.html',
 
   // Стили и скрипты
-  './style.css',
-  './papers-data.js',
+  './css/site.css',
+  './css/generator.css',
+  './css/seating.css',
+  './css/rating.css',
+  './js/site.js',
+  './js/seating.js',
+  './js/rating.js',
+  './js/papers-data.js',
 
   // Фотографии
   './assets/images/myphoto.jpg',

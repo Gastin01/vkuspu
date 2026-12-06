@@ -15,8 +15,8 @@
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="seating.css">
+    <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/seating.css">
     
     <script>
     (function () {
@@ -115,11 +115,11 @@
             <!-- Блок 2 -->
             <div class="control-section">
                 <h3>Экспорт и список</h3>
-                <div class="btn-group" style="margin-bottom: 16px;">
+                <div class="students-container" id="studentsContainer"></div>
+                <div class="btn-group export-btn-group">
                     <button id="exportBtn" class="lwm-button">Экспорт в Excel</button>
                     <button id="exportTextBtn" class="lwm-button">Экспорт текстом</button>
                 </div>
-                <div class="students-container" id="studentsContainer"></div>
             </div>
         </div>
 
@@ -189,7 +189,7 @@ document.getElementById('excelFile').addEventListener('change', function(e) {
 </script>
 
 <!-- Скрипт рассадки (без логики вывода номеров мест) -->
-<script src="seating.js"></script>
+<script src="js/seating.js"></script>
 
 </body>
 </html>
